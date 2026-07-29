@@ -1,0 +1,13 @@
+{{#match @custom.appearance "user"}}
+    <button 
+        class="gh-theme-toggle gh-icon-btn{{#if isDesktopOnly}} visible-desktop{{else}} visible-mobile{{/if}}"
+        data-a11y="false"
+        aria-label="{{#if @site.dark_mode_active}}Activate light mode{{else}}Activate dark mode{{/if}}"
+        title="{{#if @site.dark_mode_active}}Activate light mode{{else}}Activate dark mode{{/if}}"
+    >
+        <div class="theme-toggle-icon">
+            <div class="moon-or-sun"></div>
+            <div class="moon-mask"></div>
+        </div>
+    </button>
+{{/match}}

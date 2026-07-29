@@ -1,0 +1,41 @@
+{{!-- Use this template if you want to show content of all post in one page --}}
+
+{{!< default}}
+<div class="content-area">
+    <main class="site-main serie-page">
+        
+        {{#page}}
+            <section class="container medium{{#if feature_image }} with-feature-image{{/if}}">
+                {{#if feature_image}}
+                    <div class="media-wrapper">
+                        <img 
+                            src="{{img_url feature_image size="s"}}" 
+                            alt="{{title}}">
+                    </div>
+                {{/if}}
+                <div class="hero-wrapper">
+                    <h1 class="hero-header">{{title}}</h1>
+                    {{#if custom_excerpt}}
+                        <p class="body-1 hero-desc"> {{{custom_excerpt}}}</p>
+                    {{/if}}
+                </div>
+            </section>
+
+            <section class="section-container">
+                {{#get "posts" filter="tag:{{twitter_description}}" limit="100" include="tags" order="published_at desc"}}
+                    {{#if posts}}
+                        <div class="post-feed{{#match @custom.blog_article_layout "!=" "Minimal"}} expanded{{/match}}{{#match @custom.blog_article_layout "Right thumbnail"}} right-thumbnail{{/match}}{{#match @custom.blog_article_layout "Text-only"}} text-only{{/match}}{{#match @custom.blog_article_layout "Card"}} feed-card kg-grid kg-grid-3col{{/match}} gh-feed container medium">
+                            {{#foreach posts}}
+                                {{> "loop" noDate=false}}
+                            {{/foreach}}
+                        </div>
+                    {{/if}}
+                {{/get}}
+            </section>
+        {{/page}}
+
+        {{!-- {{pagination}} --}}
+    </main>
+</div>
+
+{{#contentFor "body_class"}}{{#if next}} paged-next{{/if}}{{#if @member}} logged-in{{/if}}{{/contentFor}}

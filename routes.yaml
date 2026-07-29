@@ -1,0 +1,26 @@
+routes:
+  /featured-posts/:
+    template: featured-posts
+    controller: channel
+    data: page.featured-posts
+    filter: featured:true
+  /works/:
+    template: works
+    data: page.works
+  /gallery/:
+    template: gallery
+    controller: channel
+    data: page.gallery
+    filter: tag:hash-gallery
+collections:
+  /blog/:
+    permalink: /{slug}/
+    template: blog
+    data: page.blog
+    filter: tags:-[books,now,hash-timeline,hash-gallery]
+  /:
+    permalink: /{slug}/
+    template: index
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/
