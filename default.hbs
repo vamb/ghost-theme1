@@ -81,8 +81,8 @@
     {{ghost_head}}
 </head>
 
-<body class="{{body_class}}{{block "body_class"}}">
-    <div class="is-color-{{#match @custom.color_combinations "Onyx"}}onyx{{else match @custom.color_combinations "Rust"}}rust{{else match @custom.color_combinations "Fossil"}}rossil{{else match @custom.color_combinations "Mint"}}mint{{else match @custom.color_combinations "Ember"}}ember{{else match @custom.color_combinations "Ice"}}ice{{else match @custom.color_combinations "Maelstrom"}}maelstrom{{else}}default{{/match}}">
+<body class="jeffsu-theme {{body_class}}{{block "body_class"}}">
+    <div class="is-color-{{#match @custom.color_combinations "Onyx"}}onyx{{else match @custom.color_combinations "Rust"}}rust{{else match @custom.color_combinations "Fossil"}}fossil{{else match @custom.color_combinations "Mint"}}mint{{else match @custom.color_combinations "Ember"}}ember{{else match @custom.color_combinations "Ice"}}ice{{else match @custom.color_combinations "Maelstrom"}}maelstrom{{else}}default{{/match}}">
         <div class="site">
             <header id="gh-head" class="gh-outer">
                 <div class="head-inner {{#unless @site.logo}}no-profile{{/unless}}">
@@ -194,7 +194,6 @@
     <script src="{{asset "built/main.min.js"}}"></script>
     <script src="{{asset "built/lightbox.min.js"}}"></script>
     <script src="{{asset "js/prism.js"}}"></script>
-    <script src="http://localhost:35729/livereload.js"></script>
 
 
     {{!-- TOC --}}

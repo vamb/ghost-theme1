@@ -1,60 +1,114 @@
 {{!< default}}
 
-<div class="content-area">
+<div class="content-area jeff-home">
     <main class="site-main">
-
-        {{!-- render the hero section --}}
         {{#get "pages" filter="tags:hash-section-hero" include="tags" limit="1" as |header|}}
             {{#if header}}
                 {{#foreach header}}
-                    <div class='hero-wrapper container medium'>
-                        <div class='hero-grid is-hero-image-{{#match @custom.hero_layout "Image right"}}right{{/match}}{{#match @custom.hero_layout "Image left"}}left{{/match}}{{#match @custom.hero_layout "Rectangle image top"}}top{{/match}}{{#match @custom.hero_layout "Circle image top"}}circle-top{{/match}}{{#match @custom.hero_layout "Wide image top"}}wide-image-top{{/match}}{{#if tags.[0].accent_color}} with-bg-color{{/if}}' style="background-color: {{tags.[0].accent_color}};">
-                            {{#if twitter_description}}   
-                                <figure class="hero-image hero-video">
-                                    <video class="video-cover preload-video" id="hero-image" autoplay loop muted playsinline src="{{twitter_description}}" alt="{{title}}" loading="lazy" preload="auto"></video>
-                                </figure>
-                            {{else}}
+                    <section class="jeff-hero container medium">
+                        <div class="jeff-hero-card">
+                            <div class="jeff-profile">
                                 {{#if feature_image}}
-                                    <figure class="hero-image">
-                                        <img 
-                                            srcset="{{img_url feature_image size="s" format="webp"}} 400w,
-                                                {{img_url feature_image size="l" format="webp"}} 750w,
-                                                {{img_url feature_image size="xl" format="webp"}} 1140w,
-                                                {{#match @custom.hero_layout "Wide image top"}}{{img_url feature_image size="xxl" format="webp"}} 1920w{{/match}}"
-                                            sizes="{{#match @custom.hero_layout "Wide image top"}}100%{{else}}600px{{/match}}" 
-                                            src="{{img_url feature_image size="xl"}}" 
-                                            alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+                                    <figure class="jeff-avatar">
+                                        <img
+                                            srcset="{{img_url feature_image size="xs" format="webp"}} 150w,
+                                                    {{img_url feature_image size="s" format="webp"}} 400w"
+                                            sizes="112px"
+                                            src="{{img_url feature_image size="s"}}"
+                                            alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                                            loading="eager">
                                     </figure>
                                 {{/if}}
-                            {{/if}}
-                            <div class='hero-content {{#unless feature_image}}{{/unless}}'>
-                                <h1 class="h1 hero-title">{{{title}}}</h1>
-                                {{> "components/edit-shortcut"}}
-                                <section class='gh-content'>
-                                    {{ content }}
-                                </section>
-                                {{#unless @member}}
-                                    {{#if @site.members_enabled}}
-                                        <div class="hero-subscription">
-                                            <div class="body-1 subscribe-title"> {{@custom.email_signup_text}} </div>
-                                            {{> subscription-box}}
-                                        </div>
-                                    {{/if}}
-                                {{/unless}}
+                                <div class="jeff-profile-copy">
+                                    <p class="jeff-kicker">Creator newsletter</p>
+                                    <h1 class="jeff-title">{{{title}}}</h1>
+                                </div>
                             </div>
+
+                            <div class="jeff-intro gh-content">
+                                {{content}}
+                            </div>
+
+                            {{#unless @member}}
+                                {{#if @site.members_enabled}}
+                                    <div class="jeff-subscribe-panel">
+                                        <div>
+                                            <h2 class="jeff-panel-title">{{@custom.email_signup_text}}</h2>
+                                            <p class="jeff-panel-copy">Practical ideas, workflows, and resources delivered with a clear point of view.</p>
+                                        </div>
+                                        {{> subscription-box}}
+                                    </div>
+                                {{/if}}
+                            {{/unless}}
                         </div>
-                    </div>
+
+                        <aside class="jeff-quick-panel">
+                            <p class="jeff-kicker">Start here</p>
+                            <div class="jeff-link-grid">
+                                <a class="jeff-topic-card" href="/blog/">
+                                    <span class="jeff-topic-label">Read the blog</span>
+                                    <span class="jeff-topic-desc">Articles, playbooks, and working notes.</span>
+                                    {{> "icons/arrow-right"}}
+                                </a>
+                                <a class="jeff-topic-card" href="/featured-posts/">
+                                    <span class="jeff-topic-label">Featured posts</span>
+                                    <span class="jeff-topic-desc">The most useful pieces to begin with.</span>
+                                    {{> "icons/arrow-right"}}
+                                </a>
+                                <a class="jeff-topic-card" href="/works/">
+                                    <span class="jeff-topic-label">Resources</span>
+                                    <span class="jeff-topic-desc">Projects, tools, and selected references.</span>
+                                    {{> "icons/arrow-right"}}
+                                </a>
+                            </div>
+                        </aside>
+                    </section>
                 {{/foreach}}
             {{else}}
-                {{> "components/empty-state"}}
+                <section class="jeff-hero container medium">
+                    <div class="jeff-hero-card">
+                        {{> "components/empty-state"}}
+                    </div>
+                </section>
             {{/if}}
         {{/get}}
 
-        {{!-- render remaining page content --}}
+        <section class="jeff-latest container medium">
+            <div class="jeff-section-head">
+                <div>
+                    <p class="jeff-kicker">Latest writing</p>
+                    <h2 class="jeff-section-title">Recent posts</h2>
+                </div>
+                <a class="button button-secondary link-view-all" href="/blog/">View all</a>
+            </div>
+
+            {{#if @custom.excluded_tags}}
+                {{#get "posts" limit="5" filter="tag:-[{{@custom.excluded_tags}}]" include="tags"}}
+                    <div class="post-feed jeff-feed gh-feed">
+                        {{#foreach posts}}
+                            {{> "loop" noDate=false}}
+                        {{/foreach}}
+                    </div>
+                {{/get}}
+            {{else}}
+                {{#get "posts" limit="5" include="tags"}}
+                    <div class="post-feed jeff-feed gh-feed">
+                        {{#foreach posts}}
+                            {{> "loop" noDate=false}}
+                        {{/foreach}}
+                    </div>
+                {{/get}}
+            {{/if}}
+        </section>
+
         {{#get "pages" filter="tags:[hash-section-logos,hash-section-side-projects,hash-section-resource,hash-section-blog,hash-section-case-studies,hash-section-testimonials,hash-section-experiences,hash-section-static-banner,hash-section-static-text,hash-section-books,hash-section-custom-posts]" include="tags" order="published_at asc" as |pages|}}
-            {{#foreach pages}}
-                {{> "components/landing-content" work_project_counter="4"}}
-            {{/foreach}}
+            {{#if pages}}
+                <div class="jeff-section-stack">
+                    {{#foreach pages}}
+                        {{> "components/landing-content" work_project_counter="4"}}
+                    {{/foreach}}
+                </div>
+            {{/if}}
         {{/get}}
     </main>
 </div>
